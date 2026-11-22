@@ -12,26 +12,23 @@
   /* Product imagery — language-independent, keeps photos in sync with card backdrops.
      Tin + rigid paper gift box sets, richer and more consistent than the early single-product shots. */
   var PRODUCT_IMGS = [
-    "images/combo-1.png",       // mooncake / candy / biscuit tins
-    "images/combo-box-3.png",   // tea caddies / wine boxes
-    "images/combo-3.png",       // dairy / supplements / seasoning
-    "images/combo-box-1.png",   // electronics / premium gift boxes
-    "images/prod-shaped.png",   // special-shaped tins
-    "images/hero-products.png"  // printed tinplate / aluminium sheets
+    "/images/combo-1.png",       // mooncake / candy / biscuit tins
+    "/images/combo-box-3.png",   // tea caddies / wine boxes
+    "/images/combo-3.png",       // dairy / supplements / seasoning
+    "/images/combo-box-1.png",   // electronics / premium gift boxes
+    "/images/prod-shaped.png",   // special-shaped tins
+    "/images/hero-products.png"  // printed tinplate / aluminium sheets
   ];
 
   /* ---------- Language helpers ---------- */
 
   function detectLang() {
-    var saved = null;
-    try { saved = localStorage.getItem("kecai_lang"); } catch (e) { /* ignore */ }
-    if (saved && LANGS.indexOf(saved) !== -1) return saved;
-    var nav = (navigator.language || "en").toLowerCase();
-    if (nav.indexOf("zh") === 0) return "zh";
-    if (nav.indexOf("es") === 0) return "es";
-    if (nav.indexOf("ru") === 0) return "ru";
-    if (nav.indexOf("ar") === 0) return "ar";
-    return "en";
+    // Language is derived from the URL path only. A saved preference or the
+    // navigator language must never change the language of a loaded page.
+    // Accept both directory URLs (/es/) and flat fallback files (/es.html) so
+    // boot never flips a pre-rendered localized page back to English.
+    var m = /^\/(zh|es|ru|ar)(?:\/|\.html$)/.exec(window.location.pathname);
+    return m ? m[1] : "en";
   }
 
   function setLang(lang) {
@@ -42,17 +39,35 @@
     document.documentElement.setAttribute("lang", lang);
     document.documentElement.setAttribute("dir", dict.dir || "ltr");
     applyTexts(dict);
-    buildLanguageMenu();
+    markActiveLang();
     var toggleLabel = document.getElementById("lang-current");
     if (toggleLabel) toggleLabel.textContent = dict.langName;
-    document.title = (lang === "zh")
-      ? "深圳市柯彩实业有限公司 - 印花马口铁包装 | 精品礼盒制造商"
-      : "Shenzhen Kecai Industrial Co., Ltd. - Printed Tinplate Packaging Manufacturer";
+    document.title = dict.seo.title;
   }
 
   function t(sel, text) {
-    var el = document.querySelector(sel);
-    if (el && text != null) el.textContent = text;
+    if (text == null) return;
+    // Several keys are intentionally duplicated in the markup; fill every match.
+    var els = document.querySelectorAll(sel);
+    for (var i = 0; i < els.length; i++) els[i].textContent = text;
+  }
+
+  // Record a menu link's target language before navigation proceeds. This is a
+  // delegated listener on the (persistent) menu container so it works with both
+  // static markup and any links rebuilt inside it. It deliberately does NOT
+  // preventDefault and does NOT call setLang — navigation is left untouched.
+  function initLangMenuPersistence() {
+    var menu = document.getElementById("lang-menu");
+    if (!menu) return;
+    menu.addEventListener("click", function (e) {
+      var a = e.target;
+      while (a && a !== menu && a.tagName !== "A") a = a.parentNode;
+      if (!a || a.tagName !== "A") return;
+      var href = a.getAttribute("href") || "";
+      var m = /^\/(zh|es|ru|ar)\/?$/.exec(href);
+      var code = m ? m[1] : "en";
+      try { localStorage.setItem("kecai_lang", code); } catch (err) { /* ignore */ }
+    });
   }
 
   function applyTexts(d) {
@@ -169,24 +184,22 @@
     t("[data-i18n=footer-rights]", d.footer.rights);
   }
 
-  function buildLanguageMenu() {
+  // The five links are pre-rendered by the build into #lang-menu. This only
+  // aligns the `active` class with the page language; it does not rebuild the
+  // links and never calls preventDefault or setLang. Language selection is
+  // plain navigation handled by each link's real href, with the chosen code
+  // recorded by initLangMenuPersistence().
+  function markActiveLang() {
     var menu = document.getElementById("lang-menu");
     if (!menu) return;
-    menu.innerHTML = "";
-    LANGS.forEach(function (code) {
-      var li = document.createElement("li");
-      var a = document.createElement("a");
-      a.href = "#";
-      a.textContent = I18N[code].langName;
-      if (code === currentLang) a.className = "active";
-      a.addEventListener("click", function (e) {
-        e.preventDefault();
-        setLang(code);
-        menu.classList.remove("open");
-      });
-      li.appendChild(a);
-      menu.appendChild(li);
-    });
+    var links = menu.querySelectorAll("a");
+    for (var i = 0; i < links.length; i++) {
+      var href = links[i].getAttribute("href") || "";
+      var m = /^\/(zh|es|ru|ar)\/?$/.exec(href);
+      var code = m ? m[1] : "en";
+      if (code === currentLang) links[i].classList.add("active");
+      else links[i].classList.remove("active");
+    }
   }
 
   /* ---------- Hero slider ---------- */
@@ -395,6 +408,7 @@
     startHero();
     initMobileNav();
     initLangDropdown();
+    initLangMenuPersistence();
     initHeaderScroll();
     initReveal();
     initForm();

@@ -8,6 +8,10 @@ const I18N = {
   zh: {
     dir: "ltr",
     langName: "简体中文",
+    seo: {
+      title: "深圳市柯彩实业有限公司 - 印花马口铁包装制造商",
+      description: "深圳市柯彩实业有限公司 — 18 年印花马口铁、印花铝板与裱糊特种纸盒制造经验，提供月饼盒、茶叶罐、糖果盒及电子产品礼盒，支持 OEM / ODM 定制。"
+    },
     brand: "柯彩实业",
     brandEn: "KECAI INDUSTRIAL",
     nav: {
@@ -19,17 +23,17 @@ const I18N = {
       {
         title: "精美马口铁包装 · 让产品更具价值",
         sub: "18 年精品包装制造经验，印花马口铁、印花铝板、裱糊特种纸盒综合解决方案",
-        btn: "了解产品", img: "images/hero-factory.png"
+        btn: "了解产品", img: "/images/hero-factory.png"
       },
       {
         title: "年产能近 2000 万只精品包装容器",
         sub: "5000㎡ 现代化标准厂房 · 礼品包装生产线 · 铁罐自动生产线 · 专制工模开发制造中心",
-        btn: "联系我们", img: "images/hero-products.png"
+        btn: "联系我们", img: "/images/hero-products.png"
       },
       {
         title: "高端礼盒定制，服务全球客户",
         sub: "月饼盒、茶叶罐、糖果盒、电子产品礼盒，支持 OEM / ODM 定制",
-        btn: "获取报价", img: "images/hero-gift.png"
+        btn: "获取报价", img: "/images/hero-gift.png"
       }
     ],
     strengthsSection: {
@@ -104,6 +108,10 @@ const I18N = {
   en: {
     dir: "ltr",
     langName: "English",
+    seo: {
+      title: "Shenzhen Kecai Industrial Co., Ltd. - Printed Tinplate Packaging Manufacturer",
+      description: "Shenzhen Kecai Industrial Co., Ltd. — 18 years of expertise in printed tinplate, printed aluminum sheets and laminated specialty paper boxes. Mooncake tins, tea caddies, candy boxes, electronics gift packaging. OEM/ODM welcome."
+    },
     brand: "KECAI",
     brandEn: "INDUSTRIAL",
     nav: {
@@ -115,17 +123,17 @@ const I18N = {
       {
         title: "Premium Printed Tinplate Packaging That Elevates Your Brand",
         sub: "18 years of expertise in printed tinplate, printed aluminum sheets and laminated specialty paper boxes",
-        btn: "Explore Products", img: "images/hero-factory.png"
+        btn: "Explore Products", img: "/images/hero-factory.png"
       },
       {
         title: "Nearly 20 Million Premium Containers Produced Every Year",
         sub: "5,000 m² modern facility · Gift box lines · Automatic tin can lines · In-house tooling center",
-        btn: "Contact Us", img: "images/hero-products.png"
+        btn: "Contact Us", img: "/images/hero-products.png"
       },
       {
         title: "Custom Luxury Gift Boxes for Customers Worldwide",
         sub: "Mooncake tins, tea caddies, candy boxes, electronics gift packaging — OEM / ODM welcome",
-        btn: "Get a Quote", img: "images/hero-gift.png"
+        btn: "Get a Quote", img: "/images/hero-gift.png"
       }
     ],
     strengthsSection: {
@@ -200,6 +208,11 @@ const I18N = {
   es: {
     dir: "ltr",
     langName: "Español",
+    // draft seo strings — pending human review
+    seo: {
+      title: "Shenzhen Kecai Industrial Co., Ltd. - Fabricante de Envases de Hojalata Impresa",
+      description: "Shenzhen Kecai Industrial Co., Ltd. — 18 años de experiencia en hojalata impresa, aluminio impreso y cajas de papel especial laminado. Latas de pastel de luna, teteras, cajas de caramelos y empaques electrónicos. OEM / ODM bienvenido."
+    },
     brand: "KECAI",
     brandEn: "INDUSTRIAL",
     nav: {
@@ -211,17 +224,17 @@ const I18N = {
       {
         title: "Envases de Hojalata Impresa Premium que Elevan Su Marca",
         sub: "18 años de experiencia en hojalata impresa, aluminio impreso y cajas de papel especial laminado",
-        btn: "Ver Productos", img: "images/hero-factory.png"
+        btn: "Ver Productos", img: "/images/hero-factory.png"
       },
       {
         title: "Casi 20 Millones de Envases Premium al Año",
         sub: "Planta moderna de 5.000 m² · Líneas de cajas de regalo · Líneas automáticas de latas · Centro de utillaje propio",
-        btn: "Contáctenos", img: "images/hero-products.png"
+        btn: "Contáctenos", img: "/images/hero-products.png"
       },
       {
         title: "Cajas de Regalo de Lujo Personalizadas para Clientes de Todo el Mundo",
         sub: "Latas de pastel de luna, teteras, cajas de caramelos, empaques electrónicos — OEM / ODM bienvenido",
-        btn: "Solicitar Presupuesto", img: "images/hero-gift.png"
+        btn: "Solicitar Presupuesto", img: "/images/hero-gift.png"
       }
     ],
     strengthsSection: {
@@ -296,6 +309,11 @@ const I18N = {
   ru: {
     dir: "ltr",
     langName: "Русский",
+    // draft seo strings — pending human review
+    seo: {
+      title: "Shenzhen Kecai Industrial Co., Ltd. - Производитель упаковки из литографированной жести",
+      description: "Shenzhen Kecai Industrial Co., Ltd. — 18 лет опыта в литографированной жести, печатном алюминии и коробках из ламинированного картона. Банки для лунных пряников, чайные банки, коробки для конфет и упаковка для электроники. OEM / ODM."
+    },
     brand: "KECAI",
     brandEn: "INDUSTRIAL",
     nav: {
@@ -307,17 +325,17 @@ const I18N = {
       {
         title: "Премиальная упаковка из литографированной жести для вашего бренда",
         sub: "18 лет опыта в производстве литографированной жести, алюминия и коробок из специального картона",
-        btn: "Наша продукция", img: "images/hero-factory.png"
+        btn: "Наша продукция", img: "/images/hero-factory.png"
       },
       {
         title: "Почти 20 миллионов упаковок в год",
         sub: "Современное производство 5 000 м² · Линии подарочных коробок · Автоматические линии жестяных банок · Собственный инструментальный центр",
-        btn: "Связаться", img: "images/hero-products.png"
+        btn: "Связаться", img: "/images/hero-products.png"
       },
       {
         title: "Подарочные коробки класса люкс на заказ для клиентов по всему миру",
         sub: "Банки для лунных пряников, чайные банки, коробки для конфет, упаковка для электроники — OEM / ODM",
-        btn: "Запросить цену", img: "images/hero-gift.png"
+        btn: "Запросить цену", img: "/images/hero-gift.png"
       }
     ],
     strengthsSection: {
@@ -392,6 +410,11 @@ const I18N = {
   ar: {
     dir: "rtl",
     langName: "العربية",
+    // draft seo strings — pending human review
+    seo: {
+      title: "شركة شنتشن كِكاي الصناعية المحدودة - مصنع تغليف الصفيح المطبوع",
+      description: "شركة شنتشن كِكاي الصناعية المحدودة — 18 عامًا من الخبرة في الصفيح المطبوع وألواح الألومنيوم المطبوعة وعلب الورق الخاص المكسو. علب كعك القمر وعلب الشاي والحلوى وتغليف الإلكترونيات. نرحب بطلبات OEM / ODM."
+    },
     brand: "كِكاي",
     brandEn: "KECAI INDUSTRIAL",
     nav: {
@@ -403,17 +426,17 @@ const I18N = {
       {
         title: "تغليف من الصفيح المطبوع الفاخر يرفع قيمة علامتكم",
         sub: "18 عامًا من الخبرة في الصفيح المطبوع وألواح الألومنيوم المطبوعة وعلب الورق الخاص المكسو",
-        btn: "استكشف المنتجات", img: "images/hero-factory.png"
+        btn: "استكشف المنتجات", img: "/images/hero-factory.png"
       },
       {
         title: "ما يقارب 20 مليون عبوة فاخرة سنويًا",
         sub: "مصنع حديث بمساحة 5000 م² · خطوط علب الهدايا · خطوط العلب الأوتوماتيكية · مركز قوالب خاص بنا",
-        btn: "تواصل معنا", img: "images/hero-products.png"
+        btn: "تواصل معنا", img: "/images/hero-products.png"
       },
       {
         title: "علب هدايا فاخرة مخصصة لعملاء حول العالم",
         sub: "علب كعك القمر وعلب الشاي والحلوى وتغليف الإلكترونيات — نرحب بطلبات OEM / ODM",
-        btn: "اطلب عرض سعر", img: "images/hero-gift.png"
+        btn: "اطلب عرض سعر", img: "/images/hero-gift.png"
       }
     ],
     strengthsSection: {
