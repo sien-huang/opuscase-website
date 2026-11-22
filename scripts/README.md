@@ -114,3 +114,16 @@ the output of each step in the change record.
 4. Manual Lighthouse SEO run on each of the five page URLs. Expected: an SEO
    score of **at least 95** on every page (Lighthouse is not installed here,
    so this is a human review item, not a build gate).
+
+## Recorded post-deploy verification (2026-11-22)
+
+Run against `https://www.opuscase.com` after the GitHub commit auto-deployed.
+
+- `/`, `/zh/`, `/es/`, `/ru/`, `/ar/`, `/es.html` → `200 text/html`; each page
+  carries its own `<html lang>` (`ar` is `dir="rtl"`), one self-referential
+  canonical and six hreflang alternates. `/es.html` canonical is `/es/`.
+- `/robots.txt` → `200 text/plain`, 69 bytes, with the sitemap pointer.
+- `/sitemap.xml` → `200 application/xml`, 412 bytes, five `<loc>` values.
+- Crawler files are not the homepage HTML (69 B and 412 B vs 25,397 B).
+- Lighthouse SEO (13.6.0, headless Chrome): `/` = 100, `/zh/` = 100,
+  `/es/` = 100, `/ru/` = 100, `/ar/` = 100.
