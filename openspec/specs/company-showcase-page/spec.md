@@ -34,17 +34,40 @@ Evidence: index.html:92-137, index.html:139-146, index.html:179-185, index.html:
 
 ### Requirement: Runtime-populated section content
 
-The system SHALL populate the empty text placeholders and card collections of every showcase section from the active I18N dictionary: strength cards, the stats suffixes and labels, all six product cards (image source falling back from `PRODUCT_IMGS`, localized `alt` text, title, and description), quality cards, the about block, the contact block, and the footer.
+The system SHALL serve every showcase section already filled with the page language's text — strength cards, stats with their suffixes and labels, the six product cards, quality cards, the about block, the contact block and the footer — with the section ids and their order unchanged.
 
-Evidence: js/main.js:58-170, js/main.js:83-95, js/main.js:97-109, js/main.js:111-127, js/main.js:129-139, js/main.js:141-146, js/main.js:148-162, js/main.js:164-169, index.html:100-124, index.html:130-137, index.html:147-175, index.html:186-210, index.html:216-231, index.html:241-289, index.html:294-329.
+Evidence: index.html:100-329 (today's empty placeholders), js/main.js:58-170, js/main.js:53-56; planned src/index.html and scripts/build.mjs.
 
 #### Scenario: Placeholders are empty in the raw markup
-- WHEN the page's HTML is loaded before scripts run
-- THEN the section headings, card titles, card descriptions, and stat labels exist as empty placeholders awaiting population
+
+- WHEN the page template is read before the build runs
+- THEN the section text slots hold no language text, because every language page is filled from the dictionaries at build time
 
 #### Scenario: Cards are filled from the active dictionary
-- WHEN `setLang` applies a dictionary via `applyTexts`
-- THEN each strength, product, and quality card, each stat suffix and label, the about and contact text, and the footer text display the values for the active language, with all six product images using `PRODUCT_IMGS` and localized alt text
+
+- WHEN the served page for a language is inspected
+- THEN six strength cards, six product cards, four quality cards and four stat figures each show that language's title, text, suffix and label, and every product image uses the root-absolute product image path with a localized `alt` attribute
+
+#### Scenario: Served markup already contains section text
+
+- WHEN any of the five language pages is fetched with scripts disabled
+- THEN the strengths, products, quality, about, contact and footer text nodes are non-empty and written in that page's language
+
+#### Scenario: Every data-i18n element is filled
+
+- WHEN the served markup of a language page is scanned for elements carrying `data-i18n`
+- THEN all 59 such elements have non-empty text, including the eleven keys that appear twice (`contact-addr`, `nav-home`, `nav-about`, `nav-products`, `nav-quality`, `nav-strengths`, `nav-quote`, `products-tag`, `contact-person`, `contact-phonelabel`, `contact-emaillabel`)
+
+#### Scenario: Section anchors and order are unchanged
+
+- WHEN the served page structure is compared with today's homepage
+- THEN the sections `#home`, `#strengths`, `#stats-band`, `#products`, `#quality`, `#about` and `#contact` appear in the same order with the same ids
+
+#### Scenario: Reapplying the page dictionary changes nothing
+
+- WHEN the boot script applies the dictionary for the page's language
+- THEN the visible text, the document direction and the document title remain exactly as served
+
 
 ### Requirement: Contact inquiry form
 
