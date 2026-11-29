@@ -258,6 +258,22 @@
     heroTimer = setInterval(function () { showSlide(heroIndex + 1); }, 6000);
   }
 
+  // css/style.css defers the inactive slides' inline AVIF backgrounds until
+  // <html> carries .hero-warmed. Lift that deferral only after load so the
+  // active slide's LCP image downloads alone; the other two AVIFs are then
+  // cached well before any dot click or the six-second auto-advance, keeping
+  // the 0.9 s cross-fade blank-free. This writes no background-image — the
+  // inline declarations and their image-set() negotiation stay authoritative.
+  function warmHeroBackdrops() {
+    var root = document.documentElement;
+    if (root && !root.classList.contains("hero-warmed")) root.classList.add("hero-warmed");
+  }
+
+  function scheduleHeroWarmUp() {
+    if (document.readyState === "complete") warmHeroBackdrops();
+    else window.addEventListener("load", warmHeroBackdrops, { once: true });
+  }
+
   /* ---------- Counters ---------- */
 
   function animateCounters() {
@@ -423,6 +439,7 @@
   /* ---------- Boot ---------- */
 
   document.addEventListener("DOMContentLoaded", function () {
+    scheduleHeroWarmUp();
     currentLang = detectLang();
     setLang(currentLang);
     showSlide(0);

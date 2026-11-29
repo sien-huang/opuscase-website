@@ -209,6 +209,17 @@ ul { list-style: none; }
 }
 .hero-slide.active .hero-bg { animation: heroZoom 7s ease forwards; }
 @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1); } }
+/* Defer the two inactive slides' AVIF backdrops so they cannot steal bandwidth
+   from the active slide's LCP image at load. Scoped to image-set() browsers —
+   the only ones that fetch compressed hero AVIFs — so the plain-PNG fallback is
+   untouched. main.js adds .hero-warmed after load, which lifts the deferral and
+   puts both AVIFs in cache long before the 0.9 s fade or the 6 s auto-advance.
+   The active slide always keeps its inline image-set() declaration. */
+@supports (background-image: image-set(url("x") 1x)) {
+  html:not(.hero-warmed) .hero-slide:not(.active) .hero-bg {
+    background-image: none !important;
+  }
+}
 .hero-slide::after {
   content: "";
   position: absolute;
