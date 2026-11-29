@@ -1,14 +1,22 @@
-# Build script
+# Build and image scripts
 
-`scripts/build.mjs` is the single, dependency-free build step for this site.
-It reads only `src/index.html` (the template) and `js/i18n.js` (the five
-dictionaries) and writes the whole static output tree. It needs Node.js only —
-there is no `package.json` and there are no third-party packages.
+`scripts/build.mjs` is the dependency-free build step for this site. It reads
+only `src/index.html` (the template) and `js/i18n.js` (the five dictionaries)
+and writes the whole static output tree. It needs Node.js only — there is no
+`package.json` and there are no third-party packages.
+
+`scripts/optimize_images.py` is the image conversion step. It reads the source
+PNGs in `images/` and writes WebP/AVIF variants plus the social preview PNG
+into `images/opt/`. The source inventory is declared in `SOURCES` in the
+script: adding a source PNG requires adding its name there, and a missing
+declared source aborts the run before any variant is written. It needs python3
+with Pillow (webp and avif enabled) — it does not use npm.
 
 ## Usage
 
 ```
 node scripts/build.mjs [--out DIR] [--template FILE]
+python3 scripts/optimize_images.py [--out DIR]
 ```
 
 - `--out DIR` — directory to write the tree into. Defaults to the repository
@@ -28,6 +36,39 @@ explicit `--out` directory.
 
 `--template` exists so the failure path can be exercised against a throwaway
 copy of the template instead of editing `src/index.html`.
+
+## Image optimization
+
+```
+python3 scripts/optimize_images.py [--out DIR]
+```
+
+- `--out DIR` — directory to write into. Defaults to `images/`, so variants
+  are written to `<out>/opt/` (`images/opt/` by default). Source PNGs are
+  always read from `images/`.
+- A safe verification run, which does not touch the committed `images/opt/`:
+
+  ```
+  python3 scripts/optimize_images.py --out "$TMPDIR/g1-img-a"
+  ```
+
+For every name listed in `SOURCES` it expects `images/<name>.png` and writes
+`<name>-480.webp`, `<name>-960.webp`, `<name>-1536.webp` (WebP quality 80) and
+`<name>-480.avif`, `<name>-960.avif`, `<name>-1536.avif` (AVIF quality 50).
+Height follows the source aspect ratio; a source narrower than a target is
+written at its native width under the same filename, so nothing is upscaled.
+It also center-crops `images/hero-factory.png` to 1200:630 and saves
+`images/opt/og-card.png`. Output is deterministic (no timestamps, EXIF, ICC,
+comments or machine paths). A missing declared source aborts before any output
+is written; any unreadable source or failed save aborts with
+`<filename>: <reason>` on stderr before the next file is processed.
+
+**Deployment is static hosting only.** The generated `images/opt/**` files,
+`index.html`, the five `<lang>/index.html` pages, the flat `<lang>.html` files
+and the crawler files are committed to the repository. Deployment uploads that
+committed tree; it never runs `scripts/optimize_images.py` or
+`scripts/build.mjs`. Regenerate the artifacts locally and commit them before
+deploying.
 
 ## How it works
 

@@ -299,6 +299,18 @@ ul { list-style: none; }
   transition: transform 0.8s ease;
   z-index: -2;
 }
+/* Where image-set() is supported, negotiate AVIF -> WebP -> PNG. The plain
+   var(--card-img) declaration above stays as the no-support fallback. */
+@supports (background-image: image-set(url("x") 1x)) {
+  .strength-card::before {
+    background-image:
+      image-set(
+        var(--card-img-avif) type("image/avif"),
+        var(--card-img-webp) type("image/webp"),
+        var(--card-img) type("image/png")
+      );
+  }
+}
 /* white wash so text stays readable — strong on the text side, lighter on the photo side */
 .strength-card::after {
   content: "";
@@ -375,6 +387,10 @@ ul { list-style: none; }
   object-fit: cover;
   transition: transform 0.6s ease;
 }
+/* <picture> is an inline wrapper by default; make it a block so the existing
+   100%/100% sizing on the inner <img> resolves against a definite box. */
+.product-img picture { display: block; width: 100%; height: 100%; }
+.about-img picture { display: block; width: 100%; }
 /* soft fade so photo melts into the text area */
 .product-img::after {
   content: "";
@@ -404,6 +420,16 @@ ul { list-style: none; }
   transform: scale(1.06);
   transition: opacity 0.45s ease, transform 0.8s ease;
   z-index: -2;
+}
+@supports (background-image: image-set(url("x") 1x)) {
+  .product-body::before {
+    background-image:
+      image-set(
+        var(--card-img-avif) type("image/avif"),
+        var(--card-img-webp) type("image/webp"),
+        var(--card-img) type("image/png")
+      );
+  }
 }
 /* white wash + subtle colour glow keeps copy readable */
 .product-body::after {
@@ -486,6 +512,19 @@ ul { list-style: none; }
   background-position: center;
   z-index: -2;
   transition: transform 0.8s ease;
+}
+/* Keep the tint gradient as the first layer; only the photo layer negotiates
+   format. The two-layer PNG declaration above is the no-support fallback. */
+@supports (background-image: image-set(url("x") 1x)) {
+  .quality-card .q-photo {
+    background-image:
+      linear-gradient(160deg, rgba(1, 42, 74, 0.85) 0%, rgba(1, 52, 88, 0.68) 52%, rgba(0, 83, 159, 0.5) 100%),
+      image-set(
+        var(--card-img-avif) type("image/avif"),
+        var(--card-img-webp) type("image/webp"),
+        var(--card-img) type("image/png")
+      );
+  }
 }
 /* vary the visible part of the photo per card */
 .quality-card:nth-child(1) .q-photo { background-position: 28% 40%; }

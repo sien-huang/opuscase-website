@@ -52,6 +52,19 @@
     for (var i = 0; i < els.length; i++) els[i].textContent = text;
   }
 
+  // Derive the multi-format hero background URLs from a dictionary PNG path.
+  // /images/hero-factory.png -> /images/opt/hero-factory-1536.{webp,avif}.
+  // Kept identical to scripts/build.mjs so boot values equal the served values.
+  function heroBgUrls(png) {
+    var src = String(png || "");
+    var name = src.replace(/^.*\//, "").replace(/\.png$/i, "");
+    return {
+      png: src,
+      webp: "/images/opt/" + name + "-1536.webp",
+      avif: "/images/opt/" + name + "-1536.avif"
+    };
+  }
+
   // Record a menu link's target language before navigation proceeds. This is a
   // delegated listener on the (persistent) menu container so it works with both
   // static markup and any links rebuilt inside it. It deliberately does NOT
@@ -92,7 +105,15 @@
       if (sub) sub.textContent = h.sub;
       if (btn) btn.textContent = h.btn;
       var bg = slides[i].querySelector(".hero-bg");
-      if (bg) bg.style.backgroundImage = 'url("' + h.img + '")';
+      if (bg) {
+        // Only hand format negotiation to the data attributes. The served
+        // inline background-image (and its @supports image-set rule) is left
+        // untouched, so re-applying this dictionary is visually idempotent.
+        var urls = heroBgUrls(h.img);
+        bg.setAttribute("data-bg-png", urls.png);
+        bg.setAttribute("data-bg-webp", urls.webp);
+        bg.setAttribute("data-bg-avif", urls.avif);
+      }
     }
 
     // Strengths

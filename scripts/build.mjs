@@ -49,7 +49,7 @@ function buildJsonLd(lang) {
       name: 'Shenzhen Kecai Industrial Co., Ltd.',
       alternateName: ['KECAI Packaging', '深圳市柯彩实业有限公司'],
       url: `${SITE_URL}/`,
-      logo: `${SITE_URL}/images/hero-factory.png`,
+      logo: `${SITE_URL}/images/opt/og-card.png`,
       telephone: '+86 13926855116',
       email: 'atf520@163.com',
       address: {
@@ -183,6 +183,19 @@ function buildLangMenu(currentLang, i18n) {
   }).join('\n');
 }
 
+/* Multi-format hero background URLs derived from each dictionary PNG path.
+   /images/<name>.png -> /images/opt/<name>-1536.{webp,avif}.
+   Mirrored by heroBgUrls() in js/main.js so boot values equal the served ones. */
+function heroBgUrls(png) {
+  const src = String(png || '');
+  const name = src.replace(/^.*\//, '').replace(/\.png$/i, '');
+  return {
+    bgPng: src,
+    bgWebp: `/images/opt/${name}-1536.webp`,
+    bgAvif: `/images/opt/${name}-1536.avif`,
+  };
+}
+
 /* One page's token context. The seo block comes from the dictionary, hreflang
    and JSON-LD and the language menu are derived here. */
 function buildContext(lang, path, dict, i18n) {
@@ -190,6 +203,20 @@ function buildContext(lang, path, dict, i18n) {
 
   for (const [key, value] of Object.entries(flatten(dict, '', {}))) {
     ctx[`t.${key}`] = value;
+  }
+
+  // Three hero slides ship PNG paths in every dictionary; expose the three
+  // format variants as build-time tokens for the inline @supports/image-set
+  // declarations and the data-bg-* attributes in the template.
+  for (let n = 0; n < 3; n++) {
+    const hero = dict.hero && dict.hero[n];
+    if (!hero || !hero.img) {
+      throw new Error(`Missing hero.${n}.img for language: ${lang}`);
+    }
+    const urls = heroBgUrls(hero.img);
+    ctx[`t.hero.${n}.bgPng`] = urls.bgPng;
+    ctx[`t.hero.${n}.bgWebp`] = urls.bgWebp;
+    ctx[`t.hero.${n}.bgAvif`] = urls.bgAvif;
   }
 
   ctx['page.lang'] = lang;
@@ -206,7 +233,7 @@ function buildContext(lang, path, dict, i18n) {
   ctx['seo.keywords'] = KEYWORDS;
   ctx['seo.canonical'] = `${SITE_URL}${path}`;
   ctx['seo.ogLocale'] = OG_LOCALES[lang];
-  ctx['seo.image'] = `${SITE_URL}/images/hero-factory.png`;
+  ctx['seo.image'] = `${SITE_URL}/images/opt/og-card.png`;
 
   ctx.hreflang = HREFLANG_BLOCK;
   ctx.jsonld = buildJsonLd(lang);
