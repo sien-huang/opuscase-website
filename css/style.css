@@ -220,6 +220,15 @@ ul { list-style: none; }
     background-image: none !important;
   }
 }
+/* Mobile renders the inline 960w LCP candidates. On desktop the hero is
+   full-viewport wide, so restore the 1536w variants here; an author
+   !important declaration outranks the inline custom-property values. */
+@media (min-width: 900px) {
+  .hero-bg {
+    --hero-avif-lcp: var(--hero-avif) !important;
+    --hero-webp-lcp: var(--hero-webp) !important;
+  }
+}
 .hero-slide::after {
   content: "";
   position: absolute;

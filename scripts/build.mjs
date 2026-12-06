@@ -184,8 +184,10 @@ function buildLangMenu(currentLang, i18n) {
 }
 
 /* Multi-format hero background URLs derived from each dictionary PNG path.
-   /images/<name>.png -> /images/opt/<name>-1536.{webp,avif}.
-   Mirrored by heroBgUrls() in js/main.js so boot values equal the served ones. */
+   /images/<name>.png -> /images/opt/<name>-1536.{webp,avif} (desktop) and
+   /images/opt/<name>-960.{webp,avif} (mobile LCP candidate). Only the 1536
+   variants are mirrored by heroBgUrls() in js/main.js for the data-bg-*
+   attributes; the 960 variants are CSS-only build-context tokens. */
 function heroBgUrls(png) {
   const src = String(png || '');
   const name = src.replace(/^.*\//, '').replace(/\.png$/i, '');
@@ -193,6 +195,8 @@ function heroBgUrls(png) {
     bgPng: src,
     bgWebp: `/images/opt/${name}-1536.webp`,
     bgAvif: `/images/opt/${name}-1536.avif`,
+    bgWebpLcp: `/images/opt/${name}-960.webp`,
+    bgAvifLcp: `/images/opt/${name}-960.avif`,
   };
 }
 
@@ -217,6 +221,8 @@ function buildContext(lang, path, dict, i18n) {
     ctx[`t.hero.${n}.bgPng`] = urls.bgPng;
     ctx[`t.hero.${n}.bgWebp`] = urls.bgWebp;
     ctx[`t.hero.${n}.bgAvif`] = urls.bgAvif;
+    ctx[`t.hero.${n}.bgWebpLcp`] = urls.bgWebpLcp;
+    ctx[`t.hero.${n}.bgAvifLcp`] = urls.bgAvifLcp;
   }
 
   ctx['page.lang'] = lang;

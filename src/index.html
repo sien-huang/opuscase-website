@@ -21,7 +21,7 @@
   <meta name="twitter:description" content="{{seo.description}}" />
   <meta name="twitter:image" content="{{seo.image}}" />
   <link rel="stylesheet" href="/css/style.css" />
-  <link rel="preload" as="image" href="/images/opt/hero-factory-1536.avif" type="image/avif">
+  <link rel="preload" as="image" href="/images/opt/hero-factory-960.avif" type="image/avif" imagesrcset="/images/opt/hero-factory-960.avif 960w, /images/opt/hero-factory-1536.avif 1536w" imagesizes="100vw">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300539f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>K</text></svg>" />
 {{jsonld}}
 </head>
@@ -72,7 +72,7 @@
   <!-- ===== Hero ===== -->
   <section class="hero" id="home">
     <div class="hero-slide active">
-      <div class="hero-bg" data-bg-png="{{t.hero.0.bgPng}}" data-bg-webp="{{t.hero.0.bgWebp}}" data-bg-avif="{{t.hero.0.bgAvif}}" style="background-image:url('{{t.hero.0.bgPng}}'); background-image:image-set(url('{{t.hero.0.bgAvif}}') type('image/avif'), url('{{t.hero.0.bgWebp}}') type('image/webp'), url('{{t.hero.0.bgPng}}') type('image/png'))"></div>
+      <div class="hero-bg" data-bg-png="{{t.hero.0.bgPng}}" data-bg-webp="{{t.hero.0.bgWebp}}" data-bg-avif="{{t.hero.0.bgAvif}}" style="--hero-avif:url('{{t.hero.0.bgAvif}}'); --hero-avif-lcp:url('{{t.hero.0.bgAvifLcp}}'); --hero-webp:url('{{t.hero.0.bgWebp}}'); --hero-webp-lcp:url('{{t.hero.0.bgWebpLcp}}'); background-image:url('{{t.hero.0.bgPng}}'); background-image:image-set(var(--hero-avif-lcp) 1x type('image/avif'), var(--hero-webp-lcp) 1x type('image/webp'), url('{{t.hero.0.bgPng}}') 1x type('image/png'))"></div>
       <div class="hero-content">
         <span class="hero-tag">KECAI · SINCE 2008</span>
         <h1 class="hero-title">{{t.hero.0.title}}</h1>
@@ -81,7 +81,7 @@
       </div>
     </div>
     <div class="hero-slide">
-      <div class="hero-bg" data-bg-png="{{t.hero.1.bgPng}}" data-bg-webp="{{t.hero.1.bgWebp}}" data-bg-avif="{{t.hero.1.bgAvif}}" style="background-image:url('{{t.hero.1.bgPng}}'); background-image:image-set(url('{{t.hero.1.bgAvif}}') type('image/avif'), url('{{t.hero.1.bgWebp}}') type('image/webp'), url('{{t.hero.1.bgPng}}') type('image/png'))"></div>
+      <div class="hero-bg" data-bg-png="{{t.hero.1.bgPng}}" data-bg-webp="{{t.hero.1.bgWebp}}" data-bg-avif="{{t.hero.1.bgAvif}}" style="--hero-avif:url('{{t.hero.1.bgAvif}}'); --hero-avif-lcp:url('{{t.hero.1.bgAvifLcp}}'); --hero-webp:url('{{t.hero.1.bgWebp}}'); --hero-webp-lcp:url('{{t.hero.1.bgWebpLcp}}'); background-image:url('{{t.hero.1.bgPng}}'); background-image:image-set(var(--hero-avif-lcp) 1x type('image/avif'), var(--hero-webp-lcp) 1x type('image/webp'), url('{{t.hero.1.bgPng}}') 1x type('image/png'))"></div>
       <div class="hero-content">
         <span class="hero-tag">KECAI · SINCE 2008</span>
         <h1 class="hero-title">{{t.hero.1.title}}</h1>
@@ -90,7 +90,7 @@
       </div>
     </div>
     <div class="hero-slide">
-      <div class="hero-bg" data-bg-png="{{t.hero.2.bgPng}}" data-bg-webp="{{t.hero.2.bgWebp}}" data-bg-avif="{{t.hero.2.bgAvif}}" style="background-image:url('{{t.hero.2.bgPng}}'); background-image:image-set(url('{{t.hero.2.bgAvif}}') type('image/avif'), url('{{t.hero.2.bgWebp}}') type('image/webp'), url('{{t.hero.2.bgPng}}') type('image/png'))"></div>
+      <div class="hero-bg" data-bg-png="{{t.hero.2.bgPng}}" data-bg-webp="{{t.hero.2.bgWebp}}" data-bg-avif="{{t.hero.2.bgAvif}}" style="--hero-avif:url('{{t.hero.2.bgAvif}}'); --hero-avif-lcp:url('{{t.hero.2.bgAvifLcp}}'); --hero-webp:url('{{t.hero.2.bgWebp}}'); --hero-webp-lcp:url('{{t.hero.2.bgWebpLcp}}'); background-image:url('{{t.hero.2.bgPng}}'); background-image:image-set(var(--hero-avif-lcp) 1x type('image/avif'), var(--hero-webp-lcp) 1x type('image/webp'), url('{{t.hero.2.bgPng}}') 1x type('image/png'))"></div>
       <div class="hero-content">
         <span class="hero-tag">KECAI · SINCE 2008</span>
         <h1 class="hero-title">{{t.hero.2.title}}</h1>
