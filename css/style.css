@@ -322,7 +322,7 @@ ul { list-style: none; }
 /* Where image-set() is supported, negotiate AVIF -> WebP -> PNG. The plain
    var(--card-img) declaration above stays as the no-support fallback. */
 @supports (background-image: image-set(url("x") 1x)) {
-  .strength-card::before {
+  .card-bg-ready .strength-card::before {
     background-image:
       image-set(
         var(--card-img-avif) type("image/avif"),
@@ -442,7 +442,7 @@ ul { list-style: none; }
   z-index: -2;
 }
 @supports (background-image: image-set(url("x") 1x)) {
-  .product-body::before {
+  .card-bg-ready .product-body::before {
     background-image:
       image-set(
         var(--card-img-avif) type("image/avif"),
@@ -536,7 +536,7 @@ ul { list-style: none; }
 /* Keep the tint gradient as the first layer; only the photo layer negotiates
    format. The two-layer PNG declaration above is the no-support fallback. */
 @supports (background-image: image-set(url("x") 1x)) {
-  .quality-card .q-photo {
+  .card-bg-ready .quality-card .q-photo {
     background-image:
       linear-gradient(160deg, rgba(1, 42, 74, 0.85) 0%, rgba(1, 52, 88, 0.68) 52%, rgba(0, 83, 159, 0.5) 100%),
       image-set(

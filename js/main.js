@@ -440,6 +440,12 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     scheduleHeroWarmUp();
+    // Defer below-fold product-card AVIF backgrounds until after load so they
+    // cannot compete with the LCP hero image; css/style.css gates the
+    // image-set() declarations behind .card-bg-ready on <html>. This writes no
+    // background-image — only the class — so the plain var(--card-img) /
+    // gradient+PNG fallback is unchanged without JS or without image-set().
+    window.addEventListener("load", function () { document.documentElement.classList.add("card-bg-ready"); }, { once: true });
     currentLang = detectLang();
     setLang(currentLang);
     showSlide(0);
