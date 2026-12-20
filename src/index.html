@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="{{seo.title}}" />
   <meta name="twitter:description" content="{{seo.description}}" />
   <meta name="twitter:image" content="{{seo.image}}" />
-  <link rel="stylesheet" href="/css/style.css" />
+  {{inlineCss}}
   <link rel="preload" as="image" href="/images/opt/hero-factory-960.avif" type="image/avif" imagesrcset="/images/opt/hero-factory-960.avif 960w, /images/opt/hero-factory-1536.avif 1536w" imagesizes="100vw">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%2300539f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>K</text></svg>" />
 {{jsonld}}
@@ -32,7 +32,7 @@
     <div class="container">
       <div class="topbar-contact">
         <span>&#9742; +86 13926855116</span>
-        <span>&#9993; atf520@163.com</span>
+        <span>&#9993; <!--email_off-->atf520@163.com<!--/email_off--></span>
         <span data-i18n="contact-addr">{{t.contactSection.addr}}</span>
       </div>
       <div class="lang-wrap">
@@ -295,7 +295,7 @@
           </div>
           <div class="info-item">
             <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></svg></span>
-            <p><a href="mailto:atf520@163.com" data-i18n="contact-emaillabel">{{t.contactSection.emailLabel}}</a></p>
+            <p><!--email_off--><a href="mailto:atf520@163.com" data-i18n="contact-emaillabel">{{t.contactSection.emailLabel}}</a><!--/email_off--></p>
           </div>
           <div class="info-item">
             <span class="icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
@@ -335,7 +335,7 @@
           <h4 data-i18n="footer-contact">{{t.footer.contact}}</h4>
           <p data-i18n="contact-person">{{t.contactSection.person}}</p>
           <p data-i18n="contact-phonelabel">{{t.contactSection.phoneLabel}}</p>
-          <p data-i18n="contact-emaillabel">{{t.contactSection.emailLabel}}</p>
+          <p data-i18n="contact-emaillabel"><!--email_off-->{{t.contactSection.emailLabel}}<!--/email_off--></p>
         </div>
       </div>
       <div class="footer-bottom">

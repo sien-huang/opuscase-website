@@ -320,8 +320,13 @@ ul { list-style: none; }
   z-index: -2;
 }
 /* Where image-set() is supported, negotiate AVIF -> WebP -> PNG. The plain
-   var(--card-img) declaration above stays as the no-support fallback. */
+   var(--card-img) declaration above stays as the no-support fallback. Until
+   <html> carries .card-bg-ready (added at window load) the neutralizer below
+   keeps image-set() browsers from fetching the PNG fallback at parse time. */
 @supports (background-image: image-set(url("x") 1x)) {
+  .strength-card::before {
+    background-image: none;
+  }
   .card-bg-ready .strength-card::before {
     background-image:
       image-set(
@@ -441,7 +446,13 @@ ul { list-style: none; }
   transition: opacity 0.45s ease, transform 0.8s ease;
   z-index: -2;
 }
+/* Same neutralizer as .strength-card::before: no card-backdrop fetch before
+   .card-bg-ready; the plain var(--card-img) base stays the no-image-set()
+   fallback for browsers that never enter this @supports block. */
 @supports (background-image: image-set(url("x") 1x)) {
+  .product-body::before {
+    background-image: none;
+  }
   .card-bg-ready .product-body::before {
     background-image:
       image-set(
@@ -534,8 +545,13 @@ ul { list-style: none; }
   transition: transform 0.8s ease;
 }
 /* Keep the tint gradient as the first layer; only the photo layer negotiates
-   format. The two-layer PNG declaration above is the no-support fallback. */
+   format. The two-layer PNG declaration above is the no-support fallback. The
+   neutralizer keeps the tint gradient only until .card-bg-ready, so the PNG
+   photo layer is never fetched before load in image-set() browsers. */
 @supports (background-image: image-set(url("x") 1x)) {
+  .quality-card .q-photo {
+    background-image: linear-gradient(160deg, rgba(1, 42, 74, 0.85) 0%, rgba(1, 52, 88, 0.68) 52%, rgba(0, 83, 159, 0.5) 100%);
+  }
   .card-bg-ready .quality-card .q-photo {
     background-image:
       linear-gradient(160deg, rgba(1, 42, 74, 0.85) 0%, rgba(1, 52, 88, 0.68) 52%, rgba(0, 83, 159, 0.5) 100%),

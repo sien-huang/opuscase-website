@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /* ============================================================
    KECAI Packaging — deterministic static site build
-   Reads only src/index.html (default template) and js/i18n.js.
+   Reads src/index.html (default template), js/i18n.js and
+   css/style.css (inlined into every page's <head>).
    Usage: node scripts/build.mjs [--out DIR] [--template FILE]
    ============================================================ */
 
@@ -13,6 +14,7 @@ import vm from 'node:vm';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DEFAULT_TEMPLATE = join(ROOT, 'src', 'index.html');
 const DICTIONARY = join(ROOT, 'js', 'i18n.js');
+const STYLESHEET = join(ROOT, 'css', 'style.css');
 
 /* Language table: order here is also the fixed file write order. */
 const LANGS = [
@@ -108,7 +110,7 @@ function buildRedirects() {
 }
 
 /* Block tokens hold ready-made HTML and must not be escaped. */
-const RAW_TOKENS = new Set(['hreflang', 'jsonld', 'langMenu']);
+const RAW_TOKENS = new Set(['hreflang', 'jsonld', 'langMenu', 'inlineCss']);
 const TOKEN_RE = /\{\{([A-Za-z0-9_.]+)\}\}/g;
 
 function parseArgs(argv) {
@@ -200,9 +202,19 @@ function heroBgUrls(png) {
   };
 }
 
+/* The complete stylesheet as one <style> block. css/style.css stays the
+   source of truth and is still deployed; the generated pages no longer carry
+   a render-blocking <link rel="stylesheet"> — they inline the CSS instead. */
+function loadStylesheet() {
+  const css = readFileSync(STYLESHEET, 'utf8').replace(/\r\n/g, '\n').replace(/\s+$/, '');
+  if (!css) throw new Error('css/style.css is empty');
+  return `<style>\n${css}\n</style>`;
+}
+
 /* One page's token context. The seo block comes from the dictionary, hreflang
-   and JSON-LD and the language menu are derived here. */
-function buildContext(lang, path, dict, i18n) {
+   and JSON-LD and the language menu are derived here; inlineCss is the raw
+   <style> block shared by every page. */
+function buildContext(lang, path, dict, i18n, inlineCss) {
   const ctx = Object.create(null);
 
   for (const [key, value] of Object.entries(flatten(dict, '', {}))) {
@@ -244,6 +256,7 @@ function buildContext(lang, path, dict, i18n) {
   ctx.hreflang = HREFLANG_BLOCK;
   ctx.jsonld = buildJsonLd(lang);
   ctx.langMenu = buildLangMenu(lang, i18n);
+  ctx.inlineCss = inlineCss;
 
   return ctx;
 }
@@ -267,6 +280,7 @@ function main() {
   const { out, template } = parseArgs(process.argv.slice(2));
   const templateText = readFileSync(template, 'utf8').replace(/\r\n/g, '\n');
   const i18n = loadDictionary();
+  const inlineCss = loadStylesheet();
 
   /* Render every page into memory before writing anything, so a failure
      leaves no half-written tree behind. */
@@ -274,7 +288,7 @@ function main() {
   for (const { lang, path } of LANGS) {
     const dict = i18n[lang];
     if (!dict) throw new Error(`Missing dictionary for language: ${lang}`);
-    const html = substitute(templateText, buildContext(lang, path, dict, i18n));
+    const html = substitute(templateText, buildContext(lang, path, dict, i18n, inlineCss));
     const rel = lang === 'en' ? 'index.html' : `${lang}/index.html`;
     rendered.push({ rel, html: html.endsWith('\n') ? html : `${html}\n` });
   }

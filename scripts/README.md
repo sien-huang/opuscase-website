@@ -1,9 +1,12 @@
 # Build and image scripts
 
 `scripts/build.mjs` is the dependency-free build step for this site. It reads
-only `src/index.html` (the template) and `js/i18n.js` (the five dictionaries)
-and writes the whole static output tree. It needs Node.js only — there is no
-`package.json` and there are no third-party packages.
+`src/index.html` (the template), `js/i18n.js` (the five dictionaries) and
+`css/style.css` (inlined into every page's `<head>` as a `<style>` block, so
+the served pages carry no render-blocking stylesheet link) and writes the
+whole static output tree. `css/style.css` stays the single stylesheet source
+of truth and is still deployed alongside the pages. It needs Node.js only —
+there is no `package.json` and there are no third-party packages.
 
 `scripts/optimize_images.py` is the image conversion step. It reads the source
 PNGs in `images/` and writes WebP/AVIF variants plus the social preview PNG
@@ -80,7 +83,11 @@ deploying.
    block values to form one token context per language.
 3. `{{name}}` tokens in the template are replaced in a single left-to-right
    pass. Values are HTML-escaped (`& < > "`), except the whole-block tokens
-   `hreflang`, `jsonld` and `langMenu`, which are inserted verbatim.
+   `hreflang`, `jsonld`, `langMenu` and `inlineCss`, which are inserted
+   verbatim. `inlineCss` is the complete `css/style.css` wrapped in one
+   `<style>` block, identical on every page; the template's
+   `{{inlineCss}}` replaces the former
+   `<link rel="stylesheet" href="/css/style.css" />`.
 4. A token with no value throws an error naming the key. Every page is
    rendered into memory before anything is written, so a failure leaves no
    half-written tree.
